@@ -1,0 +1,14 @@
+.build/
+build/
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+.DS_Store
+Experiments/
+Voice/.build/
+
+# drawing stage build tooling
+tools/drawstage/node_modules/
+
+# made by scripts/assets.sh and attached to releases
+assets/

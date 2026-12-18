@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<style>
+  /* Prototyper's canvas fonts (canvas-core assets; OFL) */
+  @font-face { font-family: 'IC Sans Runde'; src: url('fonts/open-runde-regular.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'IC Sans Runde'; src: url('fonts/open-runde-medium.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'IC Sans Runde'; src: url('fonts/open-runde-semibold.woff2') format('woff2'); font-weight: 600 700; }
+  @font-face { font-family: 'IC Sans'; src: url('fonts/sans-variable.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'IC Draw'; src: url('fonts/caveat-variable.woff2') format('woff2'); font-weight: 400 700; }
+
+  html, body { margin: 0; background: transparent; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; }
+  .layer { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+  .layer > svg { overflow: visible; }
+  .figure { position: absolute; pointer-events: none; }
+  .caption { position: absolute; transform: translateX(-50%); max-width: 80%; pointer-events: none; padding: 9px 18px; border-radius: 12px;
+    background: rgba(20,20,24,0.82); color: #fff; font: 500 17px/1.35 'Open Runde', 'Inter', system-ui, sans-serif; text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18); transition: opacity 0.25s ease; }
+  .scene { position: absolute; pointer-events: none; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06), 0 4px 42px rgba(0,0,0,0.08); }
+  .figure canvas { display: block; }
+  .figure-label {
+    position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff; padding: 2px 8px; border-radius: 9999px;
+    font: 500 12px/18px 'IC Sans', -apple-system, sans-serif; transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* every mark settles in about its own middle */
+  svg g { transform-box: fill-box; transform-origin: center; }
+
+  /* Prototyper motion: entering eases out fluidly (300ms); chrome appears with ease-smooth (200ms) */
+  @keyframes settle { from { opacity: 0; transform: translateY(4px) scale(0.96); } to { opacity: 1; transform: none; } }
+  @keyframes sweep { from { opacity: 0.3; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+  .hl-note { position: absolute; pointer-events: none; padding: 5px 11px; border-radius: 9px; color: #fff; font: 500 13px/1.3 Inter, system-ui, sans-serif;
+    max-width: 320px; box-shadow: 0 4px 14px rgba(0,0,0,0.16); animation: settle 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes leave { from { opacity: 1; } to { opacity: 0; transform: scale(0.98); } }
+
+  /* a card's close button: Prototyper's small round control, shown on the card under the pointer */
+  .card-close {
+    position: absolute; width: 22px; height: 22px; padding: 0; border-radius: 9999px; display: grid; place-items: center;
+    border: none; cursor: default; color: #3F3F46; background: #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.10);
+    animation: appear 0.15s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .card-close:hover { color: #09090B; background: #F4F4F5; }
+  .card-close:active { transform: scale(0.94); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="canvas.js"></script>
+</body>
+</html>

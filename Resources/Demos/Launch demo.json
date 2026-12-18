@@ -1,0 +1,18 @@
+{
+  "title": "Prototyper Desktop launch",
+  "steps": [
+    {"say": "Hi! I live next to your pointer."},
+    {"wait": 2.5},
+    {"open": "Notes"},
+    {"ask": "Make a new note with a packing list for a weekend in Lisbon"},
+    {"wait": 3},
+    {"clear": true},
+    {"ask": "Show me where to turn on dark mode in System Settings"},
+    {"wait": 4},
+    {"clear": true},
+    {"ask": "Explain why the slope of x squared is 2x"},
+    {"wait": 4},
+    {"say": "Open source. Built for your Mac."},
+    {"wait": 2.5}
+  ]
+}
